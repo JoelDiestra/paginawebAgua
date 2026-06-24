@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mis Pedidos | AquaNuestra</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <link rel="stylesheet" href="../assets/css/mi-cuenta.css">
+    <style>
+        body { background: #f8fafc; padding: 40px 20px; }
+        .orders-wrap { max-width: 900px; margin: 0 auto; }
+        .orders-header { margin-bottom: 24px; }
+        .orders-header h1 { font-size: 28px; margin-bottom: 6px; }
+        .orders-header p { color: #64748b; }
+        .order-card {
+            background: #fff; border: 1px solid #e2e8f0; border-radius: 16px;
+            padding: 20px 24px; margin-bottom: 16px; box-shadow: 0 1px 3px rgba(0,0,0,.05);
+        }
+        .order-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; flex-wrap: wrap; margin-bottom: 12px; }
+        .order-id { font-weight: 700; color: #0284c7; }
+        .order-meta { font-size: 13px; color: #64748b; }
+        .order-badge {
+            display: inline-block; padding: 4px 10px; border-radius: 20px;
+            font-size: 12px; font-weight: 600; background: #fffbeb; color: #f59e0b;
+        }
+        .order-badge.entregado { background: #ecfdf5; color: #10b981; }
+        .order-badge.camino, .order-badge.confirmado { background: #eff6ff; color: #3b82f6; }
+        .order-items { font-size: 14px; color: #334155; margin: 8px 0; }
+        .order-total { font-size: 18px; font-weight: 700; color: #0f172a; }
+        .empty-state { text-align: center; padding: 60px 20px; color: #64748b; }
+        .empty-state i { font-size: 48px; margin-bottom: 16px; display: block; color: #cbd5e1; }
+        .nav-links { margin-top: 24px; display: flex; gap: 12px; flex-wrap: wrap; }
+        .nav-links a {
+            display: inline-flex; align-items: center; gap: 8px;
+            padding: 10px 16px; border-radius: 10px; text-decoration: none;
+            font-weight: 500; font-size: 14px;
+        }
+        .btn-back-link { background: #fff; border: 1px solid #e2e8f0; color: #334155; }
+        .btn-shop { background: #0284c7; color: #fff; }
+    </style>
+</head>
+<body>
+
+<div class="orders-wrap">
+    <div class="orders-header">
+        <h1>Mis Pedidos</h1>
+        <p id="subtitulo">Historial de tus compras en Aquanuestra</p>
+    </div>
+    <div id="listaPedidos"></div>
+    <div class="nav-links">
+        <a href="../index.html" class="btn-back-link"><i class="bi bi-arrow-left"></i> Volver al inicio</a>
+        <a href="carrito.html" class="btn-shop"><i class="bi bi-bag"></i> Hacer nuevo pedido</a>
+    </div>
+</div>
+
+<script src="../assets/js/storage.js"></script>
+<script src="../assets/js/mis-pedidos.js"></script>
+</body>
+</html>

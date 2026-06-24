@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Productos - Aquanuestra</title>
+<link rel="stylesheet" href="dashboard.css">
+</head>
+
+<body>
+
+    <!-- ── BANNER CENTRAL DE BIENVENIDA (Inline para no alterar tu CSS) ── -->
+    <div id="welcome-overlay" style="position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(29, 29, 31, 0.4); backdrop-filter: blur(8px); z-index: 9999; display: flex; justify-content: center; align-items: center; opacity: 0; pointer-events: none; transition: opacity 0.5s ease;">
+        <div style="background: #ffffff; padding: 40px 60px; border-radius: 24px; box-shadow: 0 30px 60px rgba(0,0,0,0.15); text-align: center; transform: scale(0.8); transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);" id="welcome-box">
+            <div style="width: 70px; height: 70px; background: #e3f2fd; color: #0071e3; border-radius: 50%; display: flex; justify-content: center; align-items: center; font-size: 32px; margin: 0 auto 20px;">👋</div>
+            <h2 style="font-family: sans-serif; color: #1d1d1f; font-size: 24px; font-weight: 800; margin-bottom: 8px;">¡Inicio de sesión exitoso!</h2>
+            <p style="font-family: sans-serif; color: #86868b; font-size: 15px;" id="welcome-user-text">Bienvenido al sistema admin</p>
+        </div>
+    </div>
+
+    <div class="sidebar">
+        <div class="logo-sidebar">
+            <img src="logo.png" alt="Logo">
+            
+        </div>
+
+       <nav>
+    <ul>
+
+        <!-- DASHBOARD -->
+        <li id="menu-dashboard" class="active">
+            <a href="dashboard.html">
+                <span class="nav-icon">
+                    <svg viewBox="0 0 20 20" fill="none">
+                        <rect x="2" y="2" width="7" height="7" rx="1.5" stroke="currentColor" stroke-width="1.5"/>
+                        <rect x="11" y="2" width="7" height="7" rx="1.5" stroke="currentColor" stroke-width="1.5"/>
+                        <rect x="2" y="11" width="7" height="7" rx="1.5" stroke="currentColor" stroke-width="1.5"/>
+                        <rect x="11" y="11" width="7" height="7" rx="1.5" stroke="currentColor" stroke-width="1.5"/>
+                    </svg>
+                </span>
+                Dashboard
+            </a>
+        </li>
+
+        <!-- PEDIDOS -->
+        <li id="menu-pedidos">
+            <a href="pedidos.html">
+                <span class="nav-icon">
+                    <svg viewBox="0 0 20 20" fill="none">
+                        <path d="M2.5 5.5h15M2.5 10h15M2.5 14.5h9" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+                        <circle cx="15.5" cy="14.5" r="2.5" stroke="currentColor" stroke-width="1.5"/>
+                    </svg>
+                </span>
+                Pedidos
+            </a>
+        </li>
+
+        <!-- PRODUCTOS -->
+        <li id="menu-productos">
+            <a href="productos.html">
+                <span class="nav-icon">
+                    <svg viewBox="0 0 20 20" fill="none">
+                        <path d="M10 2.5C7 2.5 4.5 5 4.5 8c0 4 5.5 9 5.5 9s5.5-5 5.5-9c0-3-2.5-5.5-5.5-5.5z" stroke="currentColor" stroke-width="1.5"/>
+                        <circle cx="10" cy="8" r="1.5" stroke="currentColor" stroke-width="1.5"/>
+                    </svg>
+                </span>
+                Productos
+            </a>
+        </li>
+
+        <!-- CLIENTES -->
+        <li id="menu-clientes">
+            <a href="clientes.html">
+                <span class="nav-icon">
+                    <svg viewBox="0 0 20 20" fill="none">
+                        <circle cx="10" cy="7" r="3" stroke="currentColor" stroke-width="1.5"/>
+                        <path d="M3.5 17c0-3.5 3-5.5 6.5-5.5s6.5 2 6.5 5.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+                    </svg>
+                </span>
+                Clientes
+            </a>
+        </li>
+
+        <!-- CONFIGURACIÓN -->
+        <li id="menu-configuracion">
+            <a href="configuracion.html">
+                <span class="nav-icon">
+                    <svg viewBox="0 0 20 20" fill="none">
+                        <circle cx="10" cy="10" r="2" stroke="currentColor" stroke-width="1.5"/>
+                        <path d="M10 2.5v1.5M10 16v1.5M2.5 10H4M16 10h1.5M4.4 4.4l1.1 1.1M14.5 14.5l1.1 1.1M4.4 15.6l1.1-1.1M14.5 5.5l1.1-1.1" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+                    </svg>
+                </span>
+                Configuración
+            </a>
+        </li>
+
+        <!-- CERRAR SESIÓN -->
+        <li id="menu-logout" style="margin-top:20px;color:#ea4335;cursor:pointer;">
+            <span class="nav-icon">
+                <svg viewBox="0 0 20 20" fill="none" style="transform:rotate(180deg);">
+                    <path d="M13 5l5 5-5 5M18 10H6M2 17V3"
+                          stroke="currentColor"
+                          stroke-width="1.5"
+                          stroke-linecap="round"
+                          stroke-linejoin="round"/>
+                </svg>
+            </span>
+            Cerrar Sesión
+        </li>
+
+    </ul>
+</nav>
+
+        <div class="sidebar-footer">
+            <div class="user-pill">
+                <div class="user-avatar" id="avatar-lateral">A</div>
+                <span id="usuario-lateral">Admin</span>
+            </div>
+        </div>
+    </div>
+
+<main class="main">
+
+<header>
+    <div class="header-left">
+        <h1>Productos</h1>
+        <p class="header-date">Catálogo actual de Aquanuestra</p>
+    </div>
+    <div class="header-right">
+        <button class="btn-primary-action" id="btnNuevoProducto">+ Agregar producto</button>
+    </div>
+</header>
+
+<section class="cards" id="cards-productos"></section>
+
+<section class="tabla-section">
+
+    <div class="tabla-header">
+
+        <div>
+            <h2>Lista de productos</h2>
+            <p class="tabla-sub">
+                Productos activos
+            </p>
+        </div>
+
+    </div>
+
+    <div class="table-wrap">
+
+        <table>
+
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Producto</th>
+                    <th>Presentación</th>
+                    <th>Precio</th>
+                    <th>Acciones</th>
+                </tr>
+            </thead>
+            <tbody id="tablaProductos"></tbody>
+
+        </table>
+
+    </div>
+
+</section>
+
+</main>
+
+<!-- Panel: agregar / editar producto -->
+<div class="admin-modal" id="modal-producto">
+    <div class="admin-modal-overlay" id="modal-prod-overlay"></div>
+    <div class="admin-modal-panel">
+        <div class="admin-modal-header">
+            <h3 id="modal-prod-titulo">Agregar producto</h3>
+            <button type="button" class="admin-modal-close" id="btnCerrarModalProd">&times;</button>
+        </div>
+        <div class="admin-modal-body">
+            <input type="hidden" id="prod-id">
+            <div class="form-group">
+                <label for="prod-nombre">Nombre *</label>
+                <input type="text" id="prod-nombre" placeholder="Ej: Agua Aquanuestra">
+            </div>
+            <div class="form-group">
+                <label for="prod-presentacion">Presentación *</label>
+                <input type="text" id="prod-presentacion" placeholder="Ej: 5 Litros">
+            </div>
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="prod-precio">Precio (S/) *</label>
+                    <input type="number" id="prod-precio" min="0.01" step="0.01" placeholder="4.50">
+                </div>
+                <div class="form-group">
+                    <label for="prod-categoria">Categoría</label>
+                    <select id="prod-categoria">
+                        <option value="Bidón">Bidón</option>
+                        <option value="Hielo">Hielo</option>
+                        <option value="General">General</option>
+                    </select>
+                </div>
+            </div>
+            <div class="form-group">
+                <label for="prod-descripcion">Descripción (visible en tienda)</label>
+                <textarea id="prod-descripcion" rows="3" placeholder="Descripción del producto..." style="padding:10px 12px;border:1px solid var(--border-color);border-radius:8px;font-family:inherit;resize:vertical;"></textarea>
+            </div>
+            <div class="form-group">
+                <label for="prod-imagen">Ruta de imagen</label>
+                <input type="text" id="prod-imagen" placeholder="assets/img/productos/bidon5l.png">
+            </div>
+            <div class="form-group" style="flex-direction:row;align-items:center;gap:8px;">
+                <input type="checkbox" id="prod-activo" checked style="width:auto;">
+                <label for="prod-activo" style="margin:0">Visible en la tienda</label>
+            </div>
+        </div>
+        <div class="admin-modal-footer">
+            <button type="button" class="btn-export btn-cerrar-prod">Cancelar</button>
+            <button type="button" class="btn-primary-action" id="btnGuardarProducto">Guardar</button>
+        </div>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+<script src="../assets/js/storage.js"></script>
+<script src="../assets/js/admin-common.js"></script>
+<script src="../assets/js/productos.js"></script>
+</body>
+</html>

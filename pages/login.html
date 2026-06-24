@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Iniciar Sesión - Aquanuestra</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,700;1,700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="../assets/css/auth.css">
+</head>
+<body>
+
+  <div class="login-container">
+    <div class="login-visual">
+      <div class="visual-header">
+        <a href="../index.html" class="logo-back">
+          <span class="logo-text"><i class="fa-solid fa-droplet"></i> Aquanuestra</span>
+        </a>
+      </div>
+      
+      <div class="visual-banner-container">
+        <div class="banner-gradient-mask"></div>
+        <img src="../assets/img/banner.png" class="banner-img" alt="Productos Aquanuestra">
+      </div>
+
+      <div class="visual-content">
+        <h1 class="visual-title">El agua pura que acompaña tus <em>buenos hábitos</em>.</h1>
+        <p class="visual-desc">Inicia sesión para gestionar tus pedidos personalizados, entregas programadas y recargas automáticas sin salir de casa.</p>
+      </div>
+    </div>
+
+    <div class="login-form-side">
+      <div class="form-header-mobile">
+        <a href="../index.html" class="logo-back">
+          <span class="logo-text"><i class="fa-solid fa-droplet"></i> Aqua<strong>nuestra</strong></span>
+        </a>
+      </div>
+
+      <div class="form-box">
+        <div class="form-head">
+          <h2>¡Qué bueno verte de nuevo!</h2>
+          <p>Ingresa tus credenciales para acceder al panel.</p>
+        </div>
+
+        <form action="#" method="POST" class="main-form">
+          <div class="input-group">
+            <label for="email">Correo Electrónico</label>
+            <div class="input-wrapper">
+              <i class="fa-regular fa-envelope input-icon"></i>
+              <input type="email" id="email" name="email" placeholder="ejemplo@correo.com" required>
+            </div>
+          </div>
+
+          <div class="input-group">
+            <div class="label-row">
+              <label for="password">Contraseña</label>
+              <a href="#" class="forgot-link">¿La olvidaste?</a>
+            </div>
+            <div class="input-wrapper">
+              <i class="fa-solid fa-lock input-icon"></i>
+              <input type="password" id="password" name="password" placeholder="Ingresa tu contraseña" required>
+              <button type="button" class="toggle-password" id="togglePassword">
+                <i class="fa-regular fa-eye" id="eyeIcon"></i>
+              </button>
+            </div>
+          </div>
+
+          <button type="submit" class="btn-submit">
+            Iniciar Sesión <i class="fa-solid fa-arrow-right"></i>
+          </button>
+        </form>
+
+        <p class="form-footer">
+          ¿Aún no tienes una cuenta? <a href="../pages/registro.html">Regístrate aquí</a>
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // 1. CONTROL DE VISIBILIDAD DE CONTRASEÑA
+    const togglePassword = document.querySelector('#togglePassword');
+    const passwordInput = document.querySelector('#password');
+    const eyeIcon = document.querySelector('#eyeIcon');
+
+    togglePassword.addEventListener('click', () => {
+      const type = passwordInput.getAttribute('type') === 'password' ? 'text' : 'password';
+      passwordInput.setAttribute('type', type);
+      eyeIcon.classList.toggle('fa-eye');
+      eyeIcon.classList.toggle('fa-eye-slash');
+    });
+
+    // 2. LÓGICA DE VALIDACIÓN REAL
+    const loginForm = document.querySelector('.main-form');
+    
+    loginForm.addEventListener('submit', async function (event) { // <--- Agrega 'async' aquí
+    event.preventDefault();
+
+      const email = document.querySelector('#email').value.trim();
+      const password = document.querySelector('#password').value;
+
+      // A) Verificar si es Administrador
+      if (email === "admin@gmail.com" && password === "admin2026") {
+        sessionStorage.setItem('adminSession', 'true');
+        localStorage.setItem('usuarioActivo', JSON.stringify({
+          tipo: 'admin',
+          nombre: 'Administrador',
+          email: email
+        }));
+        sessionStorage.setItem('mostrarBienvenida', 'admin');
+        window.location.href = "dashboard.html";
+        return;
+      }
+
+      // B) Buscar en la base de datos de usuarios registrados (usuariosDB)
+      const usuariosDB = JSON.parse(localStorage.getItem('usuariosDB') || '[]');
+      const usuarioEncontrado = usuariosDB.find(u => u.email === email && u.password === password);
+
+      if (usuarioEncontrado) {
+        // Guardar sesión del usuario encontrado
+        localStorage.setItem('usuarioActivo', JSON.stringify(usuarioEncontrado));
+        sessionStorage.setItem('mostrarBienvenida', 'user');
+        const nombreMostrar = `${usuarioEncontrado.nombres || ''} ${usuarioEncontrado.apellidos || ''}`.trim() || 'Cliente';
+        await Swal.fire({
+        icon: 'success',
+        title: `¡Bienvenido, ${nombreMostrar}! 💧`,
+        html: `Tu sesión ha iniciado correctamente.<br>
+        <small style="color:#86868b">Ahora puedes hacer tus pedidos.</small>`,
+        timer: 2200,
+        timerProgressBar: true,
+        showConfirmButton: false,
+        background: '#ffffff',
+        iconColor: '#0071e3',
+      });
+      window.location.href = "../index.html#productos";
+        
+      } else {
+        alert("Error: Correo o contraseña incorrectos, o el usuario no existe.");
+      }
+    });
+  </script>
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+</body>
+</html>

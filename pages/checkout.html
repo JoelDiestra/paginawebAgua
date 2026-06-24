@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Checkout | AquaNuestra</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+
+<body class="container py-5">
+
+    <h2>Finalizar compra</h2>
+
+    <hr>
+
+    <!-- DIRECCIÓN -->
+    <div class="mb-3">
+        <label>Dirección de entrega</label>
+        <input type="text" id="direccion" class="form-control" placeholder="Av. / Calle / Nº">
+    </div>
+
+    <!-- METODO DE PAGO -->
+    <div class="mb-3">
+        <label>Método de pago</label>
+
+        <select id="metodoPago" class="form-select">
+            <option value="YAPE">Yape</option>
+            <option value="TARJETA">Tarjeta</option>
+            <option value="EFECTIVO">Pago en entrega</option>
+        </select>
+    </div>
+    <div id="modalPago" class="modalPago oculto">
+
+    <div class="contenido">
+
+        <h3 id="tituloPago"></h3>
+
+        <p id="detallePago"></p>
+
+        <button onclick="cerrarModal()">Continuar</button>
+
+    </div>
+
+</div>
+
+    <!-- RESUMEN -->
+    <div class="card p-3 mb-3">
+        <h5>Resumen del pedido</h5>
+        <div id="resumenCarrito"></div>
+        <h4>Total: S/ <span id="total"></span></h4>
+    </div>
+
+    <button class="btn btn-success w-100" onclick="realizarPedido()">
+        Confirmar pedido
+    </button>
+
+    <script src="../../assets/js/client/checkout.js"></script>
+</body>
+</html>

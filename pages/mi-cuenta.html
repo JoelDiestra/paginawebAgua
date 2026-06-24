@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mi Cuenta | AquaNuestra</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="../assets/css/mi-cuenta.css">
+</head>
+<body>
+
+<div class="account-container">
+  <div class="account-card">
+
+    <!-- ── HEADER ── -->
+    <div class="profile-header">
+      <div class="profile-avatar-wrapper">
+        <i class="bi bi-person-fill"></i>
+      </div>
+      <h2 id="header-nombre">Mi Cuenta</h2>
+      <p>Gestiona tu información personal</p>
+      <button id="btn-edit" class="btn-action" onclick="toggleEdit()">
+        <i class="bi bi-pencil-square"></i> Editar perfil
+      </button>
+    </div>
+
+    <!-- ── BODY ── -->
+    <div class="profile-body">
+
+      <!-- Chip de sesión activa -->
+      <div class="session-chip">
+        <i class="bi bi-shield-check-fill"></i>
+        <span>Sesión activa — tus datos están seguros</span>
+      </div>
+
+      <!-- Grid de campos -->
+      <div class="profile-grid">
+        <div class="form-group">
+          <label>Nombres</label>
+          <input type="text" id="nombres" class="form-control-edit" disabled placeholder="Tu nombre">
+        </div>
+        <div class="form-group">
+          <label>Apellidos</label>
+          <input type="text" id="apellidos" class="form-control-edit" disabled placeholder="Tus apellidos">
+        </div>
+        <div class="form-group full">
+          <label>Correo Electrónico</label>
+          <input type="email" id="email" class="form-control-edit" disabled placeholder="correo@ejemplo.com">
+        </div>
+        <div class="form-group full">
+          <label>Celular</label>
+          <input type="text" id="celular" class="form-control-edit" disabled placeholder="+51 000 000 000">
+        </div>
+      </div>
+
+      <!-- Acciones -->
+      <div class="actions-layout">
+        <a href="../index.html" class="btn-back">
+          <i class="bi bi-arrow-left"></i> Volver al inicio
+        </a>
+        <button id="btn-save" class="btn-save" onclick="guardarCambios()" style="display:none;">
+          <i class="bi bi-check-circle-fill"></i> Guardar cambios
+        </button>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+<script src="../assets/js/storage.js"></script>
+<script>
+  let usuarioActivo = JSON.parse(localStorage.getItem('usuarioActivo') || 'null');
+
+  // Redirigir si no hay sesión
+  if (!usuarioActivo) {
+    window.location.href = 'login.html';
+  }
+
+  // Cargar datos
+  if (usuarioActivo) {
+    document.getElementById('nombres').value   = usuarioActivo.nombres   || '';
+    document.getElementById('apellidos').value = usuarioActivo.apellidos || '';
+    document.getElementById('email').value     = usuarioActivo.email     || '';
+    document.getElementById('celular').value   = usuarioActivo.celular   || '';
+
+    // Nombre en el header
+    const nombreCompleto = `${usuarioActivo.nombres || ''} ${usuarioActivo.apellidos || ''}`.trim();
+    if (nombreCompleto) document.getElementById('header-nombre').textContent = nombreCompleto;
+  }
+
+  function toggleEdit() {
+    document.querySelectorAll('.form-control-edit').forEach(i => i.disabled = false);
+    document.getElementById('btn-edit').style.display = 'none';
+    document.getElementById('btn-save').style.display = 'inline-flex';
+    document.getElementById('nombres').focus();
+  }
+
+  function guardarCambios() {
+    const nombres   = document.getElementById('nombres').value.trim();
+    const apellidos = document.getElementById('apellidos').value.trim();
+    const email     = document.getElementById('email').value.trim();
+    const celular   = document.getElementById('celular').value.trim();
+
+    if (!nombres || !email) {
+      Swal.fire({ icon: 'warning', title: 'Campos requeridos', text: 'El nombre y correo son obligatorios.', confirmButtonColor: '#0071e3' });
+      return;
+    }
+
+    const nuevosDatos = { ...usuarioActivo, nombres, apellidos, email, celular };
+
+    localStorage.setItem('usuarioActivo', JSON.stringify(nuevosDatos));
+    if (typeof usuariosStore !== 'undefined') {
+      usuariosStore.updateByEmail(usuarioActivo.email, nuevosDatos);
+    }
+    usuarioActivo = nuevosDatos;
+
+    // Actualizar header
+    const nombreCompleto = `${nombres} ${apellidos}`.trim();
+    document.getElementById('header-nombre').textContent = nombreCompleto || 'Mi Cuenta';
+
+    // Bloquear campos
+    document.querySelectorAll('.form-control-edit').forEach(i => i.disabled = true);
+    document.getElementById('btn-edit').style.display  = 'inline-flex';
+    document.getElementById('btn-save').style.display  = 'none';
+
+    Swal.fire({
+      icon: 'success',
+      title: '¡Perfil actualizado!',
+      text: 'Tus datos han sido guardados correctamente.',
+      timer: 2000,
+      showConfirmButton: false,
+      iconColor: '#34c759',
+    });
+  }
+</script>
+</body>
+</html>

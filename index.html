@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AQUANUESTRA — Agua Purificada Premium</title>
+  
+  <!-- Fonts & Icons -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Playfair+Display:ital,wght@0,700;0,800;1,700&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  
+  <!-- Archivo CSS Externo -->
+  <link rel="stylesheet" href="assets/css/style.css">
+  </style>
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <header class="site-header" id="siteHeader">
+    <div class="container-xl header-inner">
+      <a href="#" class="logo">
+        <img src="assets/img/logo.png" alt="AQUANUESTRA" height="46" onerror="this.style.display='none';document.getElementById('logoText').style.display='flex'">
+        <span id="logoText" class="logo-text" style="display:none">
+          <i class="bi bi-droplet-fill"></i> AQUA<strong>NUESTRA</strong>
+        </span>
+      </a>
+
+      <nav class="main-nav" id="mainNav">
+        <a href="#inicio" class="nav-link">Inicio</a>
+        <a href="#productos" class="nav-link">Productos</a>
+        <a href="#beneficios" class="nav-link">Beneficios</a>
+        <a href="#nosotros" class="nav-link">Nosotros</a>
+        <a href="#contacto" class="nav-link">Contacto</a>
+      </nav>
+
+      <div class="header-actions">
+        <a href="pages/carrito.html" class="header-cart" aria-label="Carrito">
+          <i class="bi bi-bag"></i>
+          <span class="cart-badge" id="cartCount">0</span>
+        </a>
+        <div id="userArea">
+          <a href="pages/login.html" class="btn-login">
+            <i class="bi bi-person"></i> Ingresar
+          </a>
+        </div>
+      </div>
+
+      <button class="mobile-toggle" id="mobileToggle" aria-label="Menú">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <section id="inicio" class="hero">
+    <div class="container-xl hero-grid">
+      <!-- LEFT -->
+      <div class="hero-body">
+        <div class="hero-tag">
+          <span class="tag-dot"></span> Distribución certificada · Chimbote
+        </div>
+        <h1 class="hero-title">
+          Agua Purificada Premium<br>
+          <em>para tu hogar y negocio</em>
+        </h1>
+        <p class="hero-desc">
+          Bidones purificados y hielo cristalino con entrega a domicilio en toda la provincia. Calidad certificada, precio justo.
+        </p>
+        <div class="hero-actions">
+          <a href="#productos" class="btn-primary">
+            Hacer pedido <i class="bi bi-arrow-right"></i>
+          </a>
+          <a href="https://wa.me/51992978504" target="_blank" class="btn-wa">
+            <i class="bi bi-whatsapp"></i> WhatsApp
+          </a>
+        </div>
+        <div class="hero-stats">
+          <div class="stat">
+            <b class="stat-num" data-to="1500">0</b><b class="stat-num">+</b>
+            <span>Clientes</span>
+          </div>
+          <div class="stat-line"></div>
+          <div class="stat">
+            <b class="stat-num" data-to="5000">0</b><b class="stat-num">+</b>
+            <span>Entregas</span>
+          </div>
+          <div class="stat-line"></div>
+          <div class="stat">
+            <b class="stat-num">7</b>
+            <span>Etapas de filtración</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- RIGHT -->
+      <div class="hero-visual">
+        <div class="hero-blob"></div>
+        <img src="assets/img/banner.png" alt="Bidón AQUANUESTRA" class="hero-img" onerror="this.style.opacity='0'">
+        <div class="hero-card hero-card-a">
+          <div class="hc-icon"><i class="bi bi-shield-check"></i></div>
+          <div><strong>Certificado</strong><span>Apto para consumo</span></div>
+        </div>
+        <div class="hero-card hero-card-b">
+          <div class="hc-icon hc-green"><i class="bi bi-truck"></i></div>
+          <div><strong>Entrega hoy</strong><span>A tu domicilio</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="scroll-cue">
+      <div class="scroll-bar"></div>
+    </div>
+  </section>
+
+  <!-- TRUST BAR -->
+  <div class="trust-bar">
+    <div class="container-xl trust-list">
+      <div class="trust-item"><i class="bi bi-droplet-half"></i><span>Filtración 7 etapas</span></div>
+      <div class="trust-sep"></div>
+      <div class="trust-item"><i class="bi bi-snow2"></i><span>Hielo cristalino</span></div>
+      <div class="trust-sep"></div>
+      <div class="trust-item"><i class="bi bi-truck"></i><span>Delivery a domicilio</span></div>
+      <div class="trust-sep"></div>
+      <div class="trust-item"><i class="bi bi-patch-check"></i><span>Certificado sanitario</span></div>
+      <div class="trust-sep"></div>
+      <div class="trust-item"><i class="bi bi-arrow-repeat"></i><span>Envase retornable</span></div>
+      <div class="trust-sep"></div>
+      <div class="trust-item"><i class="bi bi-headset"></i><span>Atención 7 días</span></div>
+    </div>
+  </div>
+
+  <!-- PRODUCTOS -->
+  <section id="productos" class="section">
+    <div class="container-xl">
+      <div class="section-head fade-up">
+        <p class="section-tag">Catálogo</p>
+        <h2 class="section-title">Nuestros <em>productos</em></h2>
+        <p class="section-desc">Agua purificada y hielo de máxima calidad para tu hogar o negocio.</p>
+      </div>
+    </div>
+
+    <div id="catalogo-productos"></div>
+  </section>
+
+  <!-- BENEFICIOS -->
+  <section id="beneficios" class="section section-alt">
+    <div class="container-xl">
+      <div class="section-head fade-up">
+        <p class="section-tag">¿Por qué elegirnos?</p>
+        <h2 class="section-title">Calidad en cada <em>gota</em></h2>
+      </div>
+      <div class="benefits-grid">
+        <div class="benefit-card fade-up">
+          <div class="benefit-icon blue"><i class="bi bi-droplet-half"></i></div>
+          <h4>Purificación 7 etapas</h4>
+          <p>Eliminamos bacterias, metales pesados, cloro y toda impureza con tecnología avanzada.</p>
+        </div>
+        <div class="benefit-card fade-up" style="--delay:.07s">
+          <div class="benefit-icon green"><i class="bi bi-truck"></i></div>
+          <h4>Entrega a domicilio</h4>
+          <p>Llevamos tu pedido a la puerta de tu casa o negocio en el menor tiempo posible.</p>
+        </div>
+        <div class="benefit-card fade-up" style="--delay:.14s">
+          <div class="benefit-icon cyan"><i class="bi bi-patch-check"></i></div>
+          <h4>Certificado sanitario</h4>
+          <p>Análisis microbiológico y fisicoquímico mensual, siempre dentro de la norma.</p>
+        </div>
+        <div class="benefit-card fade-up" style="--delay:.21s">
+          <div class="benefit-icon ice"><i class="bi bi-snow2"></i></div>
+          <h4>Hielo cristalino</h4>
+          <p>Producido con agua purificada. Sin turbidez, sin olor, sin sabores extraños.</p>
+        </div>
+        <div class="benefit-card fade-up" style="--delay:.28s">
+          <div class="benefit-icon purple"><i class="bi bi-headset"></i></div>
+          <h4>Atención personalizada</h4>
+          <p>Coordinamos por WhatsApp o teléfono los 7 días de la semana para ti.</p>
+        </div>
+        <div class="benefit-card fade-up" style="--delay:.35s">
+          <div class="benefit-icon earth"><i class="bi bi-recycle"></i></div>
+          <h4>Envase retornable</h4>
+          <p>Sistema ecológico que reduce residuos plásticos y ayuda al medio ambiente.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- NOSOTROS -->
+  <section id="nosotros" class="section">
+    <div class="container-xl about-grid">
+      <div class="about-img-side fade-up">
+        <div class="about-img-wrap">
+          <img src="assets/img/banner.png" alt="Sobre AQUANUESTRA" onerror="this.parentElement.classList.add('img-empty')">
+          <div class="about-float about-float-a">
+            <strong>+5</strong><span>años de experiencia</span>
+          </div>
+          <div class="about-float about-float-b">
+            <strong>100%</strong><span>Agua certificada</span>
+          </div>
+        </div>
+      </div>
+      <div class="about-text-side fade-up" style="--delay:.15s">
+        <p class="section-tag">Sobre nosotros</p>
+        <h2 class="section-title">Empresa ancashina<br>con <em>propósito</em></h2>
+        <p>Somos una empresa especializada en la distribución de agua purificada y bolsas de hielo para hogares, negocios e instituciones de Chimbote y toda la provincia.</p>
+        <p>Contamos con planta purificadora propia, equipos modernos y un equipo comprometido con que cada familia tenga acceso a agua de calidad.</p>
+        <div class="about-checks">
+          <div class="check-item"><i class="bi bi-check-circle-fill"></i><span>Planta purificadora propia</span></div>
+          <div class="check-item"><i class="bi bi-check-circle-fill"></i><span>Análisis de calidad mensual</span></div>
+          <div class="check-item"><i class="bi bi-check-circle-fill"></i><span>Cobertura en toda la provincia</span></div>
+          <div class="check-item"><i class="bi bi-check-circle-fill"></i><span>Atención los 7 días de la semana</span></div>
+        </div>
+        <a href="#contacto" class="btn-primary">Contáctanos <i class="bi bi-arrow-right"></i></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA BAND -->
+  <section class="cta-band">
+    <div class="container-xl cta-inner">
+      <div class="cta-text">
+        <h2>¿Listo para recibir<br>agua pura hoy?</h2>
+        <p>Entrega el mismo día. Coordinamos por WhatsApp o por teléfono.</p>
+      </div>
+      <div class="cta-btns">
+        <a href="#productos" class="btn-cta-white">Ver productos</a>
+        <a href="https://wa.me/51992978504?text=Hola,%20quiero%20hacer%20un%20pedido" target="_blank" class="btn-cta-ghost">
+          <i class="bi bi-whatsapp"></i> Pedir por WhatsApp
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACTO -->
+  <section id="contacto" class="section section-alt">
+    <div class="container-xl">
+      <div class="section-head fade-up">
+        <p class="section-tag">Contacto</p>
+        <h2 class="section-title">Estamos para <em>atenderte</em></h2>
+        <p class="section-desc">Escríbenos o llámanos, coordinamos tu pedido de inmediato.</p>
+      </div>
+      <div class="contact-grid">
+        <div class="contact-card fade-up">
+          <div class="cc-icon"><i class="bi bi-telephone-fill"></i></div>
+          <h5>Teléfono</h5>
+          <p>+51 992 978 504</p>
+          <a href="tel:+51992978504" class="cc-action">Llamar ahora &rarr;</a>
+        </div>
+        <div class="contact-card contact-featured fade-up" style="--delay:.09s">
+          <div class="cc-icon cc-wa"><i class="bi bi-whatsapp"></i></div>
+          <span class="cc-badge">Respuesta inmediata</span>
+          <h5>WhatsApp</h5>
+          <p>+51 992 978 504</p>
+          <a href="https://wa.me/51992978504" target="_blank" class="cc-action cc-action-wa">Escribir ahora &rarr;</a>
+        </div>
+        <div class="contact-card fade-up" style="--delay:.18s">
+          <div class="cc-icon cc-loc"><i class="bi bi-geo-alt-fill"></i></div>
+          <h5>Ubicación</h5>
+          <p>Chimbote, Ancash</p>
+          <a href="https://maps.google.com/?q=Chimbote,Ancash,Peru" target="_blank" class="cc-action">Ver en mapa &rarr;</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TOAST -->
+  <div class="app-toast" id="appToast">
+    <i class="bi bi-check-circle-fill"></i> Producto agregado al carrito
+  </div>
+
+  <!-- FOOTER -->
+  <footer class="site-footer">
+    <div class="container-xl footer-grid">
+      <div class="footer-brand">
+        <img src="assets/img/logo.png" alt="AQUANUESTRA" height="42" class="footer-logo" onerror="this.style.display='none'">
+        <p>Agua purificada y hielo de calidad para hogares y negocios de Ancash.</p>
+        <div class="footer-socials">
+          <a href="#" aria-label="Facebook"><i class="bi bi-facebook"></i></a>
+          <a href="https://wa.me/51992978504" aria-label="WhatsApp" target="_blank"><i class="bi bi-whatsapp"></i></a>
+          <a href="#" aria-label="Instagram"><i class="bi bi-instagram"></i></a>
+          <a href="#" aria-label="TikTok"><i class="bi bi-tiktok"></i></a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h6>Navegación</h6>
+        <ul>
+          <li><a href="#inicio">Inicio</a></li>
+          <li><a href="#productos">Productos</a></li>
+          <li><a href="#beneficios">Beneficios</a></li>
+          <li><a href="#nosotros">Nosotros</a></li>
+          <li><a href="#contacto">Contacto</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h6>Productos</h6>
+        <ul>
+          <li><a href="#productos">Bidon 10 Litros</a></li>
+          <li><a href="#productos">Bidón 5 Litros</a></li>
+          <li><a href="#productos">Hielo 5 Kg</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h6>Contacto</h6>
+        <div class="footer-contacts">
+          <div><i class="bi bi-telephone"></i><span>+51 992 978 504</span></div>
+          <div><i class="bi bi-whatsapp"></i><span>+51 992 978 504</span></div>
+          <div><i class="bi bi-geo-alt"></i><span>Chimbote, Ancash</span></div>
+          <div><i class="bi bi-clock"></i><span>Lun – Dom: 7am – 8pm</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div class="container-xl footer-bottom-inner">
+        <span>© 2026 AQUANUESTRA — Todos los derechos reservados</span>
+        <span>AQUANUESTRA · Chimbote · Ancash · Perú</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- WhatsApp FAB -->
+  <a href="https://wa.me/51992978504" target="_blank" class="wa-fab" aria-label="WhatsApp">
+    <i class="bi bi-whatsapp"></i>
+  </a>
+
+  <!-- SCRIPTS -->
+  <script>
+    /* — Navbar scroll — */
+    const header = document.getElementById('siteHeader');
+    window.addEventListener('scroll', () => {
+      header.classList.toggle('header-solid', window.scrollY > 60);
+    }, { passive: true });
+
+    /* — Mobile menu — */
+    const toggle = document.getElementById('mobileToggle');
+    const nav    = document.getElementById('mainNav');
+    toggle.addEventListener('click', () => {
+      nav.classList.toggle('nav-open');
+      toggle.classList.toggle('toggle-open');
+    });
+
+    /* — Smooth scroll — */
+    document.querySelectorAll('a[href^="#"]').forEach(a => {
+      a.addEventListener('click', e => {
+        const t = document.querySelector(a.getAttribute('href'));
+        if (t) { e.preventDefault(); t.scrollIntoView({ behavior: 'smooth' }); nav.classList.remove('nav-open'); }
+      });
+    });
+
+    /* — Active nav link — */
+    const secs = document.querySelectorAll('section[id]');
+    window.addEventListener('scroll', () => {
+      let cur = '';
+      secs.forEach(s => { if (window.scrollY >= s.offsetTop - 140) cur = s.id; });
+      document.querySelectorAll('.nav-link').forEach(l => {
+        l.classList.toggle('active', l.getAttribute('href') === '#' + cur);
+      });
+    }, { passive: true });
+
+    /* — Scroll reveal — */
+    const io = new IntersectionObserver(entries => {
+      entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('is-visible'); io.unobserve(e.target); } });
+    }, { threshold: 0.1 });
+    document.querySelectorAll('.fade-up, .fade-in').forEach(el => io.observe(el));
+
+    /* — Counters — */
+    function runCounter(el) {
+      const target = parseInt(el.dataset.to);
+      if (!target) return;
+      let n = 0, step = Math.ceil(target / 55);
+      const t = setInterval(() => {
+        n = Math.min(n + step, target);
+        el.textContent = n.toLocaleString();
+        if (n >= target) clearInterval(t);
+      }, 22);
+    }
+    const statIO = new IntersectionObserver(entries => {
+      entries.forEach(e => { if (e.isIntersecting) { runCounter(e.target); statIO.unobserve(e.target); } });
+    });
+    document.querySelectorAll('[data-to]').forEach(el => statIO.observe(el));
+
+    /* — User area y carrito: ver tienda.js — */
+
+  </script>
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+  <script src="assets/js/storage.js"></script>
+  <script src="assets/js/tienda.js"></script>
+</body>
+</html>

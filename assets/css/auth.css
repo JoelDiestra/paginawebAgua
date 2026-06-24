@@ -1,0 +1,431 @@
+/* ==========================================================================
+   VARIABLES CORPORATIVAS DE AQUANUESTRA
+   ========================================================================== */
+:root {
+  --primary: #0071e3;
+  --primary-hover: #005bb5;
+  --primary-light: #e3f2fd;
+  --dark: #1d1d1f;
+  --text-muted: #86868b;
+  --light-bg: #f5f5f7;
+  --white: #ffffff;
+  --font-sans: 'Inter', sans-serif;
+  --font-serif: 'Playfair Display', serif;
+  
+  /* Curva de aceleración cinemática */
+  --transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+  --shadow-sm: 0 4px 12px rgba(0, 0, 0, 0.03);
+  --shadow-lg: 0 30px 60px rgba(0, 0, 0, 0.08);
+}
+
+/* ==========================================================================
+   RESET GENERAL Y ANIMACIONES DE ENTRADA
+   ========================================================================== */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: var(--font-sans);
+  color: var(--dark);
+  background: linear-gradient(135deg, #f5f5f7 0%, #e8edf3 100%);
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow-x: hidden;
+}
+
+.login-container {
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
+  width: 100%;
+  max-width: 1100px;
+  height: 85vh; /* Un poquito más de margen de altura para albergar los 3 campos de registro cómodamente */
+  min-height: 690px;
+  background-color: var(--white);
+  border-radius: 28px;
+  box-shadow: var(--shadow-lg);
+  margin: 24px;
+  overflow: hidden;
+  animation: containerAppear 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes containerAppear {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* ==========================================================================
+   LADO IZQUIERDO: SECCIÓN VISUAL (CON ENFOQUE CINEMÁTICO)
+   ========================================================================== */
+.login-visual {
+  background: radial-gradient(circle at 50% 38%, #f2f8ff 0%, #dbeeff 100%);
+  padding: 52px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  position: relative;
+}
+
+.logo-back {
+  text-decoration: none;
+  display: inline-block;
+}
+
+.logo-text {
+  font-size: 1.25rem;
+  font-weight: 500;
+  color: var(--dark);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  transition: var(--transition);
+}
+
+.logo-text i {
+  color: var(--primary);
+}
+
+.logo-text:hover {
+  opacity: 0.8;
+  transform: translateX(2px);
+}
+
+/* ==========================================================================
+   CONTENEDOR DEL BANNER MAXIMIZADO CENTRADO
+   ========================================================================== */
+.visual-banner-container {
+  position: relative;
+  width: 100%;
+  height: 320px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+/* El Banner domina de manera limpia el centro de la escena */
+.banner-img {
+  width: 85%;
+  height: 100%;
+  object-fit: contain;
+  z-index: 2;
+  filter: drop-shadow(0 25px 45px rgba(0, 113, 227, 0.22));
+  animation: premiumFloat 6s ease-in-out infinite;
+}
+
+/* Aura de luz radial dinámica detrás del banner */
+.banner-gradient-mask {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 65%;
+  height: 65%;
+  background: radial-gradient(circle, rgba(0, 113, 227, 0.2) 0%, rgba(255,255,255,0) 70%);
+  border-radius: 50%;
+  z-index: 1;
+  pointer-events: none;
+  animation: ambientGlow 4s ease-in-out infinite alternate;
+}
+
+/* ==========================================================================
+   TEXTO CORPORATIVO INFERIOR
+   ========================================================================== */
+.visual-content {
+  max-width: 440px;
+}
+
+.visual-title {
+  font-size: 2.1rem;
+  font-weight: 800;
+  line-height: 1.25;
+  letter-spacing: -0.8px;
+  margin-bottom: 12px;
+  background: linear-gradient(135deg, #1d1d1f 30%, #005bb5 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.visual-title em {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 700;
+  background: linear-gradient(135deg, #0071e3 0%, #00b0ff 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.visual-desc {
+  color: var(--text-muted);
+  font-size: 0.95rem;
+  line-height: 1.5;
+}
+
+/* ==========================================================================
+   LADO DERECHO: FORMULARIO PREMIUM MINIMALISTA (LOGIN & REGISTRO)
+   ========================================================================== */
+.login-form-side {
+  padding: 44px 52px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  background-color: var(--white);
+}
+
+.form-header-mobile { display: none; }
+
+.form-box {
+  width: 100%;
+  max-width: 350px;
+  margin: 0 auto;
+}
+
+.form-head { margin-bottom: 24px; }
+.form-head h2 {
+  font-size: 1.6rem;
+  font-weight: 800;
+  letter-spacing: -0.5px;
+  color: var(--dark);
+  margin-bottom: 6px;
+}
+.form-head p {
+  color: var(--text-muted);
+  font-size: 0.9rem;
+}
+
+.main-form {
+  display: flex;
+  flex-direction: column;
+  gap: 15px; /* Reducción estratégica para que el registro quepa perfectamente sin scroll */
+}
+
+.input-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.label-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.input-group label {
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--dark);
+}
+
+.forgot-link {
+  font-size: 0.8rem;
+  font-weight: 500;
+  color: var(--primary);
+  text-decoration: none;
+  transition: var(--transition);
+}
+.forgot-link:hover { color: var(--primary-hover); text-decoration: underline; }
+
+.input-wrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.input-wrapper input {
+  width: 100%;
+  padding: 12px 16px 12px 44px;
+  font-family: var(--font-sans);
+  font-size: 0.92rem;
+  color: var(--dark);
+  background-color: var(--light-bg);
+  border: 1.5px solid transparent;
+  border-radius: 12px;
+  transition: var(--transition);
+}
+
+.input-wrapper input:focus {
+  outline: none;
+  background-color: var(--white);
+  border-color: var(--primary);
+  box-shadow: 0 0 0 4px rgba(0, 113, 227, 0.1);
+}
+
+/* El icono cambia de color dinámicamente tanto en login como en registro */
+.input-icon {
+  position: absolute;
+  left: 16px;
+  color: var(--text-muted);
+  font-size: 1rem;
+  transition: var(--transition);
+}
+.input-wrapper input:focus ~ .input-icon {
+  color: var(--primary);
+}
+
+.toggle-password {
+  position: absolute;
+  right: 16px;
+  background: none;
+  border: none;
+  color: var(--text-muted);
+  cursor: pointer;
+  font-size: 1rem;
+  display: flex;
+  align-items: center;
+}
+.toggle-password:hover { color: var(--dark); }
+
+/* Checkbox Estilo Clean */
+.form-options { margin: 2px 0; }
+.remember-me {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  cursor: pointer;
+  user-select: none;
+}
+.remember-me input { display: none; }
+.checkmark {
+  width: 18px;
+  height: 18px;
+  background-color: var(--light-bg);
+  border: 1px solid rgba(0,0,0,0.06);
+  border-radius: 6px;
+  position: relative;
+  transition: var(--transition);
+}
+.remember-me input:checked ~ .checkmark {
+  background-color: var(--primary);
+  border-color: var(--primary);
+}
+.checkmark::after {
+  content: "\f00c";
+  font-family: "Font Awesome 6 Free";
+  font-weight: 900;
+  position: absolute;
+  font-size: 0.65rem;
+  color: var(--white);
+  top: 50%; left: 50%;
+  transform: translate(-50%, -50%) scale(0);
+  transition: var(--transition);
+}
+.remember-me input:checked ~ .checkmark::after {
+  transform: translate(-50%, -50%) scale(1);
+}
+
+/* Botón Principal */
+.btn-submit {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  background-color: var(--primary);
+  color: var(--white);
+  padding: 12px;
+  border-radius: 12px;
+  font-family: var(--font-sans);
+  font-size: 0.95rem;
+  font-weight: 600;
+  border: none;
+  cursor: pointer;
+  box-shadow: 0 4px 12px rgba(0, 113, 227, 0.15);
+  transition: var(--transition);
+  margin-top: 5px;
+}
+.btn-submit i { transition: var(--transition); }
+.btn-submit:hover {
+  background-color: var(--primary-hover);
+  box-shadow: 0 6px 20px rgba(0, 113, 227, 0.25);
+}
+.btn-submit:hover i { transform: translateX(3px); }
+
+/* Separadores */
+.form-divider {
+  text-align: center;
+  margin: 18px 0;
+  position: relative;
+}
+.form-divider::before {
+  content: '';
+  position: absolute;
+  top: 50%; left: 0; width: 100%; height: 1px;
+  background-color: rgba(0,0,0,0.06);
+}
+.form-divider span {
+  position: relative;
+  background-color: var(--white);
+  padding: 0 12px;
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+
+/* Botón Google */
+.btn-google {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  background-color: var(--white);
+  border: 1px solid rgba(0,0,0,0.08);
+  padding: 11px;
+  border-radius: 12px;
+  font-family: var(--font-sans);
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--dark);
+  cursor: pointer;
+  transition: var(--transition);
+}
+.btn-google:hover { 
+  background-color: var(--light-bg);
+}
+
+.form-footer {
+  text-align: center;
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  margin-top: 24px;
+}
+.form-footer a { color: var(--primary); font-weight: 600; text-decoration: none; }
+.form-footer a:hover { text-decoration: underline; }
+
+/* ==========================================================================
+   TIMELINES DE ANIMACIÓN PREMIUM
+   ========================================================================== */
+@keyframes premiumFloat {
+  0% { transform: translateY(0) scale(1); }
+  50% { transform: translateY(-12px) scale(1.015); }
+  100% { transform: translateY(0) scale(1); }
+}
+
+@keyframes ambientGlow {
+  0% { transform: translate(-50%, -50%) scale(0.96); opacity: 0.8; }
+  100% { transform: translate(-50%, -50%) scale(1.04); opacity: 1; }
+}
+
+/* RESPONSIVE */
+@media (max-width: 950px) {
+  .login-container { grid-template-columns: 1fr; height: auto; max-width: 480px; margin: 16px; border-radius: 24px; }
+  .login-visual { display: none; }
+  .login-form-side { padding: 40px 24px; }
+  .form-header-mobile { display: flex; justify-content: center; margin-bottom: 28px; }
+}
+/* ══════════════════════════════════════════════
+   RESPONSIVE MÓVIL — Login / Registro
+══════════════════════════════════════════════ */
+
+@media (max-width: 480px) {
+  .login-container { margin: 8px; border-radius: 20px; }
+  .login-form-side { padding: 32px 20px; }
+  .form-head h2    { font-size: 1.35rem; }
+  .btn-submit      { font-size: 0.9rem; padding: 11px; }
+}

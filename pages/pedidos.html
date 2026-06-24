@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pedidos - Aquanuestra</title>
+<link rel="stylesheet" href="dashboard.css">
+</head>
+
+<body>
+
+    <div class="sidebar">
+        <div class="logo-sidebar">
+            <img src="logo.png" alt="Logo">
+        </div>
+
+        <nav>
+            <ul>
+                <li id="menu-dashboard">
+                    <a href="dashboard.html">
+                        <span class="nav-icon">
+                            <svg viewBox="0 0 20 20" fill="none">
+                                <rect x="2" y="2" width="7" height="7" rx="1.5" stroke="currentColor" stroke-width="1.5"/>
+                                <rect x="11" y="2" width="7" height="7" rx="1.5" stroke="currentColor" stroke-width="1.5"/>
+                                <rect x="2" y="11" width="7" height="7" rx="1.5" stroke="currentColor" stroke-width="1.5"/>
+                                <rect x="11" y="11" width="7" height="7" rx="1.5" stroke="currentColor" stroke-width="1.5"/>
+                            </svg>
+                        </span>
+                        Dashboard
+                    </a>
+                </li>
+                <li id="menu-pedidos">
+                    <a href="pedidos.html">
+                        <span class="nav-icon">
+                            <svg viewBox="0 0 20 20" fill="none">
+                                <path d="M2.5 5.5h15M2.5 10h15M2.5 14.5h9" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+                                <circle cx="15.5" cy="14.5" r="2.5" stroke="currentColor" stroke-width="1.5"/>
+                            </svg>
+                        </span>
+                        Pedidos
+                    </a>
+                </li>
+                <li id="menu-productos">
+                    <a href="productos.html">
+                        <span class="nav-icon">
+                            <svg viewBox="0 0 20 20" fill="none">
+                                <path d="M10 2.5C7 2.5 4.5 5 4.5 8c0 4 5.5 9 5.5 9s5.5-5 5.5-9c0-3-2.5-5.5-5.5-5.5z" stroke="currentColor" stroke-width="1.5"/>
+                                <circle cx="10" cy="8" r="1.5" stroke="currentColor" stroke-width="1.5"/>
+                            </svg>
+                        </span>
+                        Productos
+                    </a>
+                </li>
+                <li id="menu-clientes">
+                    <a href="clientes.html">
+                        <span class="nav-icon">
+                            <svg viewBox="0 0 20 20" fill="none">
+                                <circle cx="10" cy="7" r="3" stroke="currentColor" stroke-width="1.5"/>
+                                <path d="M3.5 17c0-3.5 3-5.5 6.5-5.5s6.5 2 6.5 5.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+                            </svg>
+                        </span>
+                        Clientes
+                    </a>
+                </li>
+                <li id="menu-configuracion">
+                    <a href="configuracion.html">
+                        <span class="nav-icon">
+                            <svg viewBox="0 0 20 20" fill="none">
+                                <circle cx="10" cy="10" r="2" stroke="currentColor" stroke-width="1.5"/>
+                                <path d="M10 2.5v1.5M10 16v1.5M2.5 10H4M16 10h1.5M4.4 4.4l1.1 1.1M14.5 14.5l1.1 1.1M4.4 15.6l1.1-1.1M14.5 5.5l1.1-1.1" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+                            </svg>
+                        </span>
+                        Configuración
+                    </a>
+                </li>
+                <li id="menu-logout" style="margin-top:20px;color:#ea4335;cursor:pointer;">
+                    <span class="nav-icon">
+                        <svg viewBox="0 0 20 20" fill="none" style="transform:rotate(180deg);">
+                            <path d="M13 5l5 5-5 5M18 10H6M2 17V3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                    </span>
+                    Cerrar Sesión
+                </li>
+            </ul>
+        </nav>
+
+        <div class="sidebar-footer">
+            <div class="user-pill">
+                <div class="user-avatar" id="avatar-lateral">A</div>
+                <span id="usuario-lateral">Admin</span>
+            </div>
+        </div>
+    </div>
+
+    <main class="main">
+
+        <header>
+            <div class="header-left">
+                <h1>Pedidos</h1>
+                <p class="header-date">Pedidos realizados por clientes</p>
+            </div>
+            <div class="header-right">
+                <button class="btn-primary-action" id="btnNuevoPedido">+ Nuevo pedido</button>
+            </div>
+        </header>
+
+        <section class="tabla-section">
+            <div class="tabla-header">
+                <div>
+                    <h2>Pedidos registrados</h2>
+                    <p class="tabla-sub">Gestiona y agrega pedidos manualmente</p>
+                </div>
+                <div class="search-box">
+                    <input type="text" id="buscarPedido" placeholder="Buscar pedido...">
+                </div>
+            </div>
+
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Cliente</th>
+                            <th>Producto</th>
+                            <th>Cantidad</th>
+                            <th>Total</th>
+                            <th>Estado</th>
+                            <th>Acciones</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tablaPedidos"></tbody>
+                </table>
+            </div>
+        </section>
+    </main>
+
+    <!-- Panel: nuevo pedido manual -->
+    <div class="admin-modal" id="modal-nuevo-pedido">
+        <div class="admin-modal-overlay" id="modal-overlay"></div>
+        <div class="admin-modal-panel">
+            <div class="admin-modal-header">
+                <h3>Agregar pedido manual</h3>
+                <button type="button" class="admin-modal-close" id="btnCerrarModal">&times;</button>
+            </div>
+            <div class="admin-modal-body">
+                <div class="form-group">
+                    <label for="pedido-cliente">Cliente *</label>
+                    <input type="text" id="pedido-cliente" placeholder="Nombre del cliente">
+                </div>
+                <div class="form-group">
+                    <label for="pedido-telefono">Teléfono</label>
+                    <input type="text" id="pedido-telefono" placeholder="999 999 999">
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="pedido-producto">Producto *</label>
+                        <select id="pedido-producto"></select>
+                    </div>
+                    <div class="form-group form-group--sm">
+                        <label for="pedido-cantidad">Cantidad</label>
+                        <input type="number" id="pedido-cantidad" min="1" value="1">
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="pedido-direccion">Dirección</label>
+                    <input type="text" id="pedido-direccion" placeholder="Dirección de entrega">
+                </div>
+                <div class="form-group">
+                    <label for="pedido-estado">Estado</label>
+                    <select id="pedido-estado">
+                        <option value="Pendiente">Pendiente</option>
+                        <option value="Confirmado">Confirmado</option>
+                        <option value="En camino">En camino</option>
+                        <option value="Entregado">Entregado</option>
+                    </select>
+                </div>
+            </div>
+            <div class="admin-modal-footer">
+                <button type="button" class="btn-export btn-cerrar-modal">Cancelar</button>
+                <button type="button" class="btn-primary-action" id="btnGuardarPedido">Guardar pedido</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script src="../assets/js/storage.js"></script>
+    <script src="../assets/js/admin-common.js"></script>
+    <script src="../assets/js/pedidos.js"></script>
+</body>
+</html>

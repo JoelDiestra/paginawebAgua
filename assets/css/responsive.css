@@ -1,0 +1,313 @@
+/* ==========================================
+   TABLETS
+========================================== */
+
+@media (max-width: 992px){
+
+    /* NAVBAR */
+
+    .navbar{
+
+        padding:15px 20px;
+
+    }
+
+    .navbar-brand img{
+
+        height:50px;
+
+    }
+
+    /* HERO */
+
+    .hero-section{
+
+        text-align:center;
+
+        padding:50px 20px;
+
+    }
+
+    .hero-title{
+
+        font-size:2.8rem;
+
+    }
+
+    .hero-subtitle{
+
+        font-size:1rem;
+
+    }
+
+    .hero-image{
+
+        max-width:80%;
+
+        margin-top:30px;
+
+    }
+
+    /* LOGIN */
+
+    .banner{
+
+        display:none;
+
+    }
+
+    .login-panel{
+
+        width:100% !important;
+
+    }
+
+    .login-card{
+
+        width:90% !important;
+
+        max-width:500px;
+
+    }
+
+    /* REGISTRO */
+
+    .registro-card{
+
+        width:90% !important;
+
+        max-width:600px;
+
+    }
+
+    /* PRODUCTOS */
+
+    .product-card{
+
+        margin:auto;
+
+    }
+
+}
+
+/* ==========================================
+   CELULARES
+========================================== */
+
+@media (max-width:768px){
+
+    body{
+
+        overflow-x:hidden;
+
+    }
+
+    /* NAVBAR */
+
+    .navbar{
+
+        padding:12px 15px;
+
+    }
+
+    .navbar-brand img{
+
+        height:45px;
+
+    }
+
+    .navbar-nav{
+
+        text-align:center;
+
+    }
+
+    /* HERO */
+
+    .hero-title{
+
+        font-size:2rem;
+
+    }
+
+    .hero-subtitle{
+
+        font-size:.95rem;
+
+    }
+
+    .hero-buttons{
+
+        display:flex;
+
+        flex-direction:column;
+
+        gap:10px;
+
+    }
+
+    .hero-buttons .btn{
+
+        width:100%;
+
+    }
+
+    .hero-image{
+
+        width:100%;
+
+        max-width:320px;
+
+    }
+
+    /* PRODUCTOS */
+
+    .section-title h2{
+
+        font-size:2rem;
+
+    }
+
+    .card-product{
+
+        width:100%;
+
+    }
+
+    /* LOGIN */
+
+    .login-card{
+
+        padding:30px;
+
+        border-radius:20px;
+
+    }
+
+    .login-card h2{
+
+        font-size:2rem;
+
+    }
+
+    .user-icon{
+
+        width:70px;
+        height:70px;
+
+        font-size:30px;
+
+    }
+
+    .input-box{
+
+        height:55px;
+
+    }
+
+    /* REGISTRO */
+
+    .row-form{
+
+        grid-template-columns:1fr !important;
+
+    }
+
+    .registro-card{
+
+        padding:30px;
+
+    }
+
+    /* CARRITO */
+
+    .table{
+
+        font-size:.85rem;
+
+    }
+
+    .btn-success{
+
+        width:100%;
+
+    }
+
+    /* MI CUENTA */
+
+    .perfil-icono{
+
+        width:90px;
+        height:90px;
+
+        font-size:45px;
+
+    }
+
+    /* PEDIDOS */
+
+    .table-responsive{
+
+        overflow-x:auto;
+
+    }
+
+}
+
+/* ==========================================
+   CELULARES PEQUEÑOS
+========================================== */
+
+@media (max-width:480px){
+
+    .hero-title{
+
+        font-size:1.7rem;
+
+    }
+
+    .hero-subtitle{
+
+        font-size:.9rem;
+
+    }
+
+    .section-title h2{
+
+        font-size:1.7rem;
+
+    }
+
+    .login-card{
+
+        padding:25px;
+
+    }
+
+    .login-card h2{
+
+        font-size:1.8rem;
+
+    }
+
+    .btn-login{
+
+        height:55px;
+
+        font-size:16px;
+
+    }
+
+    .card{
+
+        border-radius:15px;
+
+    }
+
+    .table{
+
+        font-size:.8rem;
+
+    }
+
+}

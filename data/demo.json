@@ -1,0 +1,23 @@
+[
+  {
+    "id": 1,
+    "nombre": "Agua Purificada 5L",
+    "descripcion": "Agua purificada de alta calidad",
+    "precio": 5.00,
+    "imagen": "assets/img/productos/bidon5l.png"
+  },
+  {
+    "id": 2,
+    "nombre": "Agua Purificada 10L",
+    "descripcion": "Ideal para hogares y oficinas",
+    "precio": 8.00,
+    "imagen": "assets/img/productos/bidon10l.png"
+  },
+  {
+    "id": 3,
+    "nombre": "Bolsa de Hielo",
+    "descripcion": "Bolsa de hielo de 2 Kg",
+    "precio": 3.00,
+    "imagen": "assets/img/productos/hielo.png"
+  }
+]

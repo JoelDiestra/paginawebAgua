@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard Admin</title>
+    
+
+
+    <link rel="stylesheet" href="dashboard.css">
+    <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+    
+</head>
+<body>
+
+    <!-- ── BANNER CENTRAL DE BIENVENIDA (Inline para no alterar tu CSS) ── -->
+    <div id="welcome-overlay" style="position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(29, 29, 31, 0.4); backdrop-filter: blur(8px); z-index: 9999; display: flex; justify-content: center; align-items: center; opacity: 0; pointer-events: none; transition: opacity 0.5s ease;">
+        <div style="background: #ffffff; padding: 40px 60px; border-radius: 24px; box-shadow: 0 30px 60px rgba(0,0,0,0.15); text-align: center; transform: scale(0.8); transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);" id="welcome-box">
+            <div style="width: 70px; height: 70px; background: #e3f2fd; color: #0071e3; border-radius: 50%; display: flex; justify-content: center; align-items: center; font-size: 32px; margin: 0 auto 20px;">👋</div>
+            <h2 style="font-family: sans-serif; color: #1d1d1f; font-size: 24px; font-weight: 800; margin-bottom: 8px;">¡Inicio de sesión exitoso!</h2>
+            <p style="font-family: sans-serif; color: #86868b; font-size: 15px;" id="welcome-user-text">Bienvenido al sistema admin</p>
+        </div>
+    </div>
+
+    <div class="sidebar">
+        <div class="logo-sidebar">
+            <img src="logo.png" alt="Logo">
+            
+        </div>
+
+       <nav>
+    <ul>
+
+        <!-- DASHBOARD -->
+        <li id="menu-dashboard" class="active">
+            <a href="dashboard.html">
+                <span class="nav-icon">
+                    <svg viewBox="0 0 20 20" fill="none">
+                        <rect x="2" y="2" width="7" height="7" rx="1.5" stroke="currentColor" stroke-width="1.5"/>
+                        <rect x="11" y="2" width="7" height="7" rx="1.5" stroke="currentColor" stroke-width="1.5"/>
+                        <rect x="2" y="11" width="7" height="7" rx="1.5" stroke="currentColor" stroke-width="1.5"/>
+                        <rect x="11" y="11" width="7" height="7" rx="1.5" stroke="currentColor" stroke-width="1.5"/>
+                    </svg>
+                </span>
+                Dashboard
+            </a>
+        </li>
+
+        <!-- PEDIDOS -->
+        <li id="menu-pedidos">
+            <a href="pedidos.html">
+                <span class="nav-icon">
+                    <svg viewBox="0 0 20 20" fill="none">
+                        <path d="M2.5 5.5h15M2.5 10h15M2.5 14.5h9" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+                        <circle cx="15.5" cy="14.5" r="2.5" stroke="currentColor" stroke-width="1.5"/>
+                    </svg>
+                </span>
+                Pedidos
+            </a>
+        </li>
+
+        <!-- PRODUCTOS -->
+        <li id="menu-productos">
+            <a href="productos.html">
+                <span class="nav-icon">
+                    <svg viewBox="0 0 20 20" fill="none">
+                        <path d="M10 2.5C7 2.5 4.5 5 4.5 8c0 4 5.5 9 5.5 9s5.5-5 5.5-9c0-3-2.5-5.5-5.5-5.5z" stroke="currentColor" stroke-width="1.5"/>
+                        <circle cx="10" cy="8" r="1.5" stroke="currentColor" stroke-width="1.5"/>
+                    </svg>
+                </span>
+                Productos
+            </a>
+        </li>
+
+        <!-- CLIENTES -->
+        <li id="menu-clientes">
+            <a href="clientes.html">
+                <span class="nav-icon">
+                    <svg viewBox="0 0 20 20" fill="none">
+                        <circle cx="10" cy="7" r="3" stroke="currentColor" stroke-width="1.5"/>
+                        <path d="M3.5 17c0-3.5 3-5.5 6.5-5.5s6.5 2 6.5 5.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+                    </svg>
+                </span>
+                Clientes
+            </a>
+        </li>
+
+        <!-- CONFIGURACIÓN -->
+        <li id="menu-configuracion">
+            <a href="configuracion.html">
+                <span class="nav-icon">
+                    <svg viewBox="0 0 20 20" fill="none">
+                        <circle cx="10" cy="10" r="2" stroke="currentColor" stroke-width="1.5"/>
+                        <path d="M10 2.5v1.5M10 16v1.5M2.5 10H4M16 10h1.5M4.4 4.4l1.1 1.1M14.5 14.5l1.1 1.1M4.4 15.6l1.1-1.1M14.5 5.5l1.1-1.1" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+                    </svg>
+                </span>
+                Configuración
+            </a>
+        </li>
+
+        <!-- CERRAR SESIÓN -->
+        <li id="menu-logout" style="margin-top:20px;color:#ea4335;cursor:pointer;">
+            <span class="nav-icon">
+                <svg viewBox="0 0 20 20" fill="none" style="transform:rotate(180deg);">
+                    <path d="M13 5l5 5-5 5M18 10H6M2 17V3"
+                          stroke="currentColor"
+                          stroke-width="1.5"
+                          stroke-linecap="round"
+                          stroke-linejoin="round"/>
+                </svg>
+            </span>
+            Cerrar Sesión
+        </li>
+
+    </ul>
+</nav>
+
+        <div class="sidebar-footer">
+            <div class="user-pill">
+                <div class="user-avatar" id="avatar-lateral">A</div>
+                <span id="usuario-lateral">Admin</span>
+            </div>
+        </div>
+    </div>
+
+    <main class="main">
+
+        <header>
+            <div class="header-left">
+                <h1>Panel administrativo</h1>
+                <p class="header-date" id="fecha-actual"></p>
+            </div>
+            <div class="header-right">
+                <button class="btn-notif" aria-label="Notificaciones">
+                    <svg viewBox="0 0 20 20" fill="none" width="18" height="18">
+                        <path d="M10 2.5a5.5 5.5 0 0 0-5.5 5.5v3l-1.5 2h14l-1.5-2V8A5.5 5.5 0 0 0 10 2.5z" stroke="currentColor" stroke-width="1.4"/>
+                        <path d="M8.5 15.5a1.5 1.5 0 0 0 3 0" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
+                    </svg>
+                    <span class="notif-dot"></span>
+                </button>
+                <div class="admin-badge">
+                    <div class="admin-avatar" id="avatar-superior">A</div>
+                    <span id="usuario-superior">Administrador</span>
+                </div>
+            </div>
+        </header>
+
+        <section class="cards">
+            <!-- Tus tarjetas de métricas intactas -->
+            <div class="card card--primary">
+                <div class="card-label">Ventas hoy</div>
+                <div class="card-value" id="ventasHoy">S/ 0.00</div>
+                <div class="card-trend up">Ventas del día</div>
+                <div class="card-icon">
+                    <svg viewBox="0 0 24 24" fill="none" width="28" height="28">
+                        <path d="M3 17l4-8 4 5 3-3 5 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-label">Pedidos</div>
+                <div class="card-value" id="totalPedidos">0</div>
+                <div class="card-trend neutral">Total registrados</div>
+                <div class="card-icon">
+                    <svg viewBox="0 0 24 24" fill="none" width="28" height="28">
+                        <rect x="3" y="6" width="18" height="15" rx="2" stroke="currentColor" stroke-width="1.5"/>
+                    </svg>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-label">Clientes</div>
+                <div class="card-value" id="totalClientes">0</div>
+                <div class="card-trend neutral">Total registrados</div>
+                <div class="card-icon">
+                    <svg viewBox="0 0 24 24" fill="none" width="28" height="28">
+                        <circle cx="9" cy="8" r="3" stroke="currentColor" stroke-width="1.5"/>
+                    </svg>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-label">Productos</div>
+                <div class="card-value" id="totalProductos">0</div>
+                <div class="card-trend neutral">En catálogo activo</div>
+                <div class="card-icon">
+                    <svg viewBox="0 0 24 24" fill="none" width="28" height="28">
+                        <circle cx="12" cy="10" r="2" stroke="currentColor" stroke-width="1.5"/>
+                    </svg>
+                </div>
+            </div>
+        </section>
+
+        <section class="tabla-section">
+            <div class="tabla-header">
+                <div>
+                    <h2>Pedidos recientes</h2>
+                    <p class="tabla-sub">Últimas transacciones registradas</p>
+                </div>
+                <div class="tabla-actions">
+                    <div class="search-box">
+                        <input type="text" placeholder="Buscar pedido..." id="buscar">
+                    </div>
+                    <button class="btn-export" id="btnExportar">Exportar CSV</button>
+                </div>
+            </div>
+
+            <div class="table-wrap">
+
+    <table>
+
+        <thead>
+            <tr>
+               <th>ID</th>
+<th>Cliente</th>
+<th>Dirección</th>   <!-- ← nueva -->
+<th>Producto</th>
+<th>Cantidad</th>
+<th>Total</th>
+<th>Estado</th>
+<th>Acciones
+            </tr>
+        </thead>
+
+        <tbody id="tablaPedidos">
+
+            <tr>
+                <td colspan="7" style="text-align:center;">
+                    No hay pedidos registrados
+                </td>
+            </tr>
+
+        </tbody>
+
+    </table>
+
+</div>
+        </section>
+    </main>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+    <script src="../assets/js/storage.js"></script>
+    <script src="../assets/js/admin-common.js"></script>
+    <script src="../assets/js/dashboard.js"></script>  <!-- este es el nuevo -->
+</body>
+</html>
